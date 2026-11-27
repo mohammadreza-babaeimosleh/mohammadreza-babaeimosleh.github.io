@@ -40,7 +40,7 @@ const PROJECTS: Project[] = [
   {
     title: "BeforeAI.io",
     glyph: "try-on",
-    period: "2026",
+    period: "Jan 2026 — Oct 2026",
     status: "Production",
     link: "https://beforeai.io",
     description:
@@ -55,7 +55,7 @@ const PROJECTS: Project[] = [
   {
     title: "WearGait-PD",
     glyph: "gait",
-    period: "2025 — Present",
+    period: "Apr 2026 — Sep 2026",
     status: "Paper in preparation",
     description:
       "Unsupervised gait representation learning for Parkinson's disease classification.",
@@ -73,7 +73,7 @@ const PROJECTS: Project[] = [
   {
     title: "IoT Malware Classification",
     glyph: "malware",
-    period: "2024",
+    period: "Feb 2023 — Aug 2024",
     status: "Published",
     link: "https://www.sciencedirect.com/science/article/pii/S0167739X24001237",
     description:
