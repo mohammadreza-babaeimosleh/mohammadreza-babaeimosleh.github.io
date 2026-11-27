@@ -17,7 +17,7 @@ const EXPERIENCE: TimelineJob[] = [
     ],
   },
   {
-    role: "Software Developer & AI Engineer",
+    role: "Software & AI Engineer",
     org: "PropertyGPT",
     link: "https://propertygpt.com",
     location: "Dubai, UAE",

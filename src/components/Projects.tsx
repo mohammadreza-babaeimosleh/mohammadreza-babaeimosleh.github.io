@@ -55,8 +55,8 @@ const PROJECTS: Project[] = [
   {
     title: "WearGait-PD",
     glyph: "gait",
-    period: "Apr 2026 — Sep 2026",
-    status: "Paper in preparation",
+    period: "Jul 2026 — Sep 2026",
+    status: "Under submission",
     description:
       "Unsupervised gait representation learning for Parkinson's disease classification.",
     bullets: [
