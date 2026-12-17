@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Reveal from "./Reveal";
-import SkillsOrbit3D from "./SkillsOrbit3D";
+import SceneSlot from "./SceneSlot";
+import SkillKeys from "./SkillKeys";
 import { SKILL_GROUP_COLORS, SKILL_GROUPS } from "@/lib/skillGroups";
 
 const SKILLS: { group: string; items: string[] }[] = [
@@ -92,8 +93,11 @@ export default function About() {
             </div>
 
             {/* Decorative: the skills list alongside carries the same content. */}
-            <div aria-hidden className="mt-10 hidden md:block">
-              <SkillsOrbit3D />
+            <div className="relative mx-auto mt-10 max-w-[560px]">
+              <SceneSlot name="skills" className="aspect-[3/2] w-full">
+                <SkillKeys />
+              </SceneSlot>
+              <span aria-hidden data-skill-label className="skill-label" />
             </div>
           </Reveal>
 

@@ -158,37 +158,8 @@ body {
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: electric-spin 2.6s linear infinite;
-}
-
-/*
- * Compositor-driven variant for perfectly circular electric-border elements.
- * The default .electric-border animates a registered custom property that
- * feeds a conic-gradient, which forces a main-thread repaint every frame.
- * Browsers (Safari in particular) can stall that repaint work while the
- * main thread is busy handling scroll, so the light visibly freezes mid-
- * scroll. Rotating the whole ring with `transform` instead runs on the
- * compositor thread, independent of scroll work, and is visually identical
- * for a circle since a circle is rotationally symmetric.
- */
-@keyframes electric-spin-transform {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.electric-spin-transform::before {
-  background: conic-gradient(
-    from 0deg,
-    transparent 0%,
-    transparent 74%,
-    var(--accent) 86%,
-    #e8fff6 90%,
-    var(--accent) 94%,
-    transparent 100%
-  );
-  animation: electric-spin-transform 2.6s linear infinite;
-  will-change: transform;
+  /* Repaints on the main thread, so it ticks 20 times a second, not 60+. */
+  animation: electric-spin 2.6s steps(52) infinite;
 }
 
 @keyframes buzz-flicker {
@@ -285,46 +256,6 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-@keyframes ring3d-spin {
-  from {
-    transform: rotateZ(0deg);
-  }
-  to {
-    transform: rotateZ(360deg);
-  }
-}
-
-.skill-chip {
-  pointer-events: auto;
-  border-color: color-mix(in srgb, var(--chip-color) 40%, transparent);
-  color: color-mix(in srgb, var(--chip-color) 75%, var(--muted-foreground));
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.skill-chip:hover {
-  border-color: var(--chip-color);
-  color: var(--chip-color);
-  background-color: color-mix(
-    in srgb,
-    var(--chip-color) 14%,
-    var(--background)
-  );
-}
-
-/* Film grain: breaks up the flat black so large dark areas read as a surface. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Signal rail — the scroll-driven circuit trace in the left gutter */
@@ -483,7 +414,7 @@ a:hover > .signal-rail-label {
   color: var(--accent);
 }
 
-/* Skills list <-> orbit: pointing at a group lights its ring and dims the rest */
+/* Skills list <-> keypad: pointing at either one lights the other */
 .skill-group-marker {
   width: 7px;
   height: 7px;
@@ -504,45 +435,8 @@ a:hover > .signal-rail-label {
   border-color: color-mix(in srgb, var(--chip-color) 45%, var(--border));
 }
 
-.skills-scope .skill-chip,
-.skills-scope .ring-outline,
 .skills-scope .skill-group {
-  transition:
-    opacity 0.25s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.25s ease;
-}
-
-.skills-scope:has(.skill-group:hover) .skill-chip,
-.skills-scope:has(.skill-group:hover) .ring-outline,
-.skills-scope:has(.skill-chip:hover) .skill-group {
-  opacity: 0.25;
-}
-
-.skills-scope:has(.skill-group[data-skill-group="0"]:hover) [data-group="0"],
-.skills-scope:has(.skill-group[data-skill-group="1"]:hover) [data-group="1"],
-.skills-scope:has(.skill-group[data-skill-group="2"]:hover) [data-group="2"],
-.skills-scope:has(.skill-group[data-skill-group="3"]:hover) [data-group="3"],
-.skills-scope:has(.skill-chip[data-group="0"]:hover) [data-skill-group="0"],
-.skills-scope:has(.skill-chip[data-group="1"]:hover) [data-skill-group="1"],
-.skills-scope:has(.skill-chip[data-group="2"]:hover) [data-skill-group="2"],
-.skills-scope:has(.skill-chip[data-group="3"]:hover) [data-skill-group="3"] {
-  opacity: 1;
-}
-
-.skills-scope:has(.skill-group[data-skill-group="0"]:hover)
-  .skill-chip[data-group="0"],
-.skills-scope:has(.skill-group[data-skill-group="1"]:hover)
-  .skill-chip[data-group="1"],
-.skills-scope:has(.skill-group[data-skill-group="2"]:hover)
-  .skill-chip[data-group="2"],
-.skills-scope:has(.skill-group[data-skill-group="3"]:hover)
-  .skill-chip[data-group="3"] {
-  border-color: var(--chip-color);
-  color: var(--chip-color);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--chip-color) 55%, transparent);
+  transition: opacity 0.25s ease;
 }
 
 /* Project glyphs — small looping illustrations at the top of each project card */
@@ -851,4 +745,51 @@ a:hover > .signal-rail-label {
   .cursor-reticle {
     display: none;
   }
+}
+
+/* 3D scene — lives in the document behind the content, clipped to its height */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.scene-canvas {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+}
+
+.scene-canvas.is-ready {
+  opacity: 1;
+}
+
+/* Name of the skill tile under the pointer */
+.skill-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.skill-label[data-visible="true"] {
+  opacity: 1;
+}
+
+.skills-scope[data-picked="0"] .skill-group:not([data-skill-group="0"]),
+.skills-scope[data-picked="1"] .skill-group:not([data-skill-group="1"]),
+.skills-scope[data-picked="2"] .skill-group:not([data-skill-group="2"]),
+.skills-scope[data-picked="3"] .skill-group:not([data-skill-group="3"]) {
+  opacity: 0.25;
 }

@@ -1,7 +1,6 @@
 import Reveal from "./Reveal";
-import LocationGlobe from "./LocationGlobe";
+import GlobeSlot from "./GlobeSlot";
 import ExperienceTimeline, { type TimelineJob } from "./ExperienceTimeline";
-import { GLOBE_LOCATIONS } from "@/lib/globeLocations";
 import { SITE } from "@/lib/site";
 
 const EXPERIENCE: TimelineJob[] = [
@@ -74,8 +73,8 @@ export default function Experience() {
     <section id="experience" className="border-b border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <Reveal>
-          <div className="grid gap-10 md:grid-cols-[1fr_240px] md:items-center">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center">
+            <div className="flex flex-col items-start gap-8">
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-accent">
                   03 — Experience
@@ -91,10 +90,10 @@ export default function Experience() {
                 Download Full Résumé
               </a>
             </div>
-            <div className="mx-auto w-full max-w-[240px] md:mx-0 md:ml-auto">
-              <LocationGlobe locations={GLOBE_LOCATIONS} />
+            <div className="mx-auto w-full max-w-[460px] md:mx-0 md:ml-auto">
+              <GlobeSlot />
               <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground/60">
-                4 cities · 3 countries · drag to explore
+                4 cities · 4 countries · drag to explore
               </p>
             </div>
           </div>

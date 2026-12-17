@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { MousePointerClick } from "lucide-react";
+import { bus, pickJob } from "@/scene/bus";
 
 export type TimelineJob = {
   role: string;
@@ -29,6 +30,11 @@ export default function ExperienceTimeline({ jobs }: { jobs: TimelineJob[] }) {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  // The globe draws the route up to whichever milestone is open.
+  useEffect(() => {
+    bus.job = activeIndex;
+  }, [activeIndex]);
+
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -57,7 +63,7 @@ export default function ExperienceTimeline({ jobs }: { jobs: TimelineJob[] }) {
 
   function focusTab(index: number) {
     const clamped = Math.max(0, Math.min(jobs.length - 1, index));
-    setActiveIndex(clamped);
+    handleSelect(clamped);
     tabRefs.current[clamped]?.focus();
   }
 
@@ -81,6 +87,7 @@ export default function ExperienceTimeline({ jobs }: { jobs: TimelineJob[] }) {
   }
 
   function handleSelect(index: number) {
+    pickJob(index);
     setActiveIndex(index);
   }
 
@@ -175,7 +182,7 @@ export default function ExperienceTimeline({ jobs }: { jobs: TimelineJob[] }) {
         id="timeline-panel"
         role="tabpanel"
         aria-labelledby={`timeline-tab-${activeIndex}`}
-        className="mt-8 grid animate-[timeline-fade-in_0.4s_ease-out] gap-2 border-t border-border pt-8 md:grid-cols-[220px_1fr]"
+        className="mt-8 grid min-h-[340px] content-start animate-[timeline-fade-in_0.4s_ease-out] gap-2 border-t border-border pt-8 md:min-h-[190px] md:grid-cols-[220px_1fr]"
       >
         <div>
           <h3 className="font-display text-lg font-bold text-accent">

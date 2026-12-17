@@ -64,7 +64,10 @@ const STRUCTURED_DATA = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body
+        className="relative min-h-full flex flex-col"
+        suppressHydrationWarning
+      >
         <a href="#main" className="skip-link">
           Skip to content
         </a>

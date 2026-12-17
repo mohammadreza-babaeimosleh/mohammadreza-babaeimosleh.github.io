@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 const INTERACTIVE =
-  "a, button, [role='button'], [role='option'], input, textarea, select, summary, label, .skill-chip, canvas";
+  "a, button, [role='button'], [role='option'], input, textarea, select, summary, label, canvas";
 
 /**
  * A reticle that trails the pointer and locks on (turns into an accent

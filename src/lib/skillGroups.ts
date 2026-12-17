@@ -1,4 +1,4 @@
-// One colour per skill group, shared by the About skills list and the 3D orbit.
+// One colour per skill group, shared by the About skills list and the 3D keypad.
 export const SKILL_GROUP_COLORS: Record<string, string> = {
   Languages: "#60a5fa",
   "AI & ML": "#c084fc",

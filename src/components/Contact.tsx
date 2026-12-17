@@ -1,6 +1,7 @@
 import Reveal from "./Reveal";
 import CircuitBackground from "./CircuitBackground";
 import CopyButton from "./CopyButton";
+import SceneSlot, { SceneFallback } from "./SceneSlot";
 import { SITE } from "@/lib/site";
 
 const LINKS = [
@@ -26,23 +27,31 @@ const LINKS = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative isolate overflow-hidden">
-      <CircuitBackground />
+    <section id="contact" className="relative">
+      <SceneFallback>
+        <CircuitBackground />
+      </SceneFallback>
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            04 — Contact
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">
-            Looking for AI/ML, signal processing, or software engineering
-            talent? Let&rsquo;s talk.
-          </h2>
-          <p className="mt-4 max-w-xl text-muted-foreground">
-            Open to AI/ML, signal processing, and software engineering positions
-            across France and the EU, starting spring. Reach out directly — I
-            read every message.
-          </p>
-        </Reveal>
+        <div className="grid items-center gap-10 md:grid-cols-[1fr_300px]">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+              04 — Contact
+            </p>
+            <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">
+              Looking for AI/ML, signal processing, or software engineering
+              talent? Let&rsquo;s talk.
+            </h2>
+            <p className="mt-4 max-w-xl text-muted-foreground">
+              Open to AI/ML, signal processing, and software engineering
+              positions across France and the EU, starting spring. Reach out
+              directly — I read every message.
+            </p>
+          </Reveal>
+          <SceneSlot
+            name="terminal"
+            className="mx-auto aspect-square w-[200px] md:w-full"
+          />
+        </div>
 
         <Reveal delay={150}>
           <ul className="mt-10 grid gap-0 border-t border-border sm:grid-cols-3">

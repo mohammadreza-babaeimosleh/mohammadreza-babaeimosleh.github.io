@@ -8,6 +8,8 @@ import {
 } from "motion/react";
 import { useState, type MouseEvent } from "react";
 import ProjectGlyph, { type GlyphKind } from "./ProjectGlyph";
+import SceneSlot from "./SceneSlot";
+import type { SlotName } from "@/scene/bus";
 
 type Project = {
   title: string;
@@ -86,6 +88,13 @@ const PROJECTS: Project[] = [
   },
 ];
 
+const SLOT: Record<GlyphKind, SlotName> = {
+  listings: "city",
+  "try-on": "tryon",
+  gait: "gait",
+  malware: "bytes",
+};
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [reduceMotion] = useState(
     () =>
@@ -118,7 +127,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     if (reduceMotion) return;
     const px = x / rect.width - 0.5;
     const py = y / rect.height - 0.5;
-    const MAX_TILT = 9;
+    // Gentle, so the card stays lined up with the 3D scene behind its window.
+    const MAX_TILT = 3;
     rotateYRaw.set(px * MAX_TILT * 2);
     rotateXRaw.set(-py * MAX_TILT * 2);
   }
@@ -136,7 +146,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: (index % 2) * 0.1, ease: "easeOut" }}
-      whileHover={reduceMotion ? undefined : { y: -6, scale: 1.015 }}
+      whileHover={reduceMotion ? undefined : { scale: 1.01 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -145,21 +155,21 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         transformPerspective: 900,
         transformStyle: "preserve-3d",
       }}
-      className="group relative h-full overflow-hidden border border-border bg-card p-6 transition-colors hover:border-accent md:p-8"
+      className="group relative flex h-full flex-col overflow-hidden border border-border transition-colors hover:border-accent"
     >
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{ background }}
       />
-      <ProjectGlyph
-        kind={project.glyph}
-        className="relative -mx-6 -mt-6 mb-6 md:-mx-8 md:-mt-8 md:mb-8"
-      />
-      <div
-        className="relative"
-        style={reduceMotion ? undefined : { transform: "translateZ(28px)" }}
+      {/* A window: the 3D scene behind the page shows through here. */}
+      <SceneSlot
+        name={SLOT[project.glyph]}
+        className="flex h-[200px] flex-col justify-center border-b border-border sm:h-[230px]"
       >
+        <ProjectGlyph kind={project.glyph} className="border-b-0!" />
+      </SceneSlot>
+      <div className="relative flex-1 bg-card p-6 md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <h3 className="font-display text-xl font-bold sm:text-2xl">
             {project.link ? (

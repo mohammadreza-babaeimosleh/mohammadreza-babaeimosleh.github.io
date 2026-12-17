@@ -1,13 +1,11 @@
-import Image from "next/image";
 import Reveal from "./Reveal";
 import Spotlight from "./Spotlight";
 import CircuitBackground from "./CircuitBackground";
 import TextScramble from "./TextScramble";
-import GlitchImage from "./GlitchImage";
+import HeroPortrait from "./HeroPortrait";
+import { SceneFallback } from "./SceneSlot";
 import NumberTicker from "./NumberTicker";
 import MagneticButton from "./MagneticButton";
-import LocationGlobe from "./LocationGlobe";
-import { GLOBE_LOCATIONS } from "@/lib/globeLocations";
 
 const STATS = [
   { value: "3+", label: "Years of Work Experience" },
@@ -21,9 +19,11 @@ export default function Hero() {
       id="top"
       className="relative overflow-hidden border-b border-border"
     >
-      <CircuitBackground />
+      <SceneFallback>
+        <CircuitBackground />
+      </SceneFallback>
       <Spotlight className="w-full">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-[1.3fr_1fr] md:py-11">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-[1.3fr_1fr] md:items-center md:py-20">
           <Reveal>
             <p className="mb-3 inline-flex items-center gap-2 border border-border px-3 py-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">
               <span className="h-2 w-2 rounded-full bg-accent animate-buzz" />
@@ -62,7 +62,7 @@ export default function Hero() {
               <MagneticButton>
                 <a
                   href="#work"
-                  className="hover-buzz border border-accent bg-accent px-6 py-3 font-mono text-xs uppercase tracking-widest text-accent-foreground transition-opacity hover:opacity-90"
+                  className="hover-buzz block border border-accent bg-accent px-6 py-3 font-mono text-xs uppercase tracking-widest text-accent-foreground transition-opacity hover:opacity-90"
                 >
                   View Research &amp; Projects
                 </a>
@@ -70,38 +70,16 @@ export default function Hero() {
               <MagneticButton>
                 <a
                   href="#contact"
-                  className="electric-border border border-border px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:border-foreground"
+                  className="electric-border block border border-border px-6 py-3 font-mono text-xs uppercase tracking-widest transition-colors hover:border-foreground"
                 >
                   Get In Touch
                 </a>
               </MagneticButton>
-              <div
-                role="img"
-                aria-label="Interactive globe showing the cities I've worked in"
-                title="Career path across cities I've worked in — drag to explore"
-                className="h-[140px] w-[140px] shrink-0 sm:h-[160px] sm:w-[160px]"
-              >
-                <LocationGlobe
-                  locations={GLOBE_LOCATIONS}
-                  className="h-full w-full"
-                />
-              </div>
             </div>
           </Reveal>
 
           <Reveal delay={150}>
-            <div className="electric-border relative mx-auto aspect-[4/5] w-full max-w-xs border border-border bg-card md:ml-auto">
-              <Image
-                src="/mohammad-photo.jpg"
-                alt="Portrait of Mohammad Reza Babaei Mosleh"
-                fill
-                sizes="(min-width: 768px) 320px, 80vw"
-                className="object-cover"
-                priority
-              />
-              <GlitchImage src="/mohammad-photo.jpg" />
-              <div className="absolute -bottom-3 -right-3 h-full w-full border border-accent/40 -z-10" />
-            </div>
+            <HeroPortrait />
           </Reveal>
         </div>
       </Spotlight>
